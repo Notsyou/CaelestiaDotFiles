@@ -8,14 +8,15 @@
  import Caelestia.Config
  import qs.components
  import qs.services
-@@ -57,6 +58,50 @@
+@@ -57,6 +58,51 @@
  
          spacing: 0
  
-+        // Hotspot toggle. It has no "name", so hovering it opens no popout.
++        // Hotspot: click toggles it, hovering opens the "hotspot" popout
 +        Item {
 +            id: hotspot
 +
++            readonly property string name: "hotspot"
 +            property bool on: false
 +
 +            Layout.alignment: Qt.AlignHCenter

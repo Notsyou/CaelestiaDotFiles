@@ -15,4 +15,6 @@ for p in *.patch; do
         echo "FAILED (upstream changed, patch needs porting): $target" >&2; exit 1
     fi
 done
+# New shell files that the patches rely on
+sudo install -m644 ../shell/Hotspot.qml /etc/xdg/quickshell/caelestia/modules/bar/popouts/Hotspot.qml
 mkdir -p ~/.cache/caelestia/video-thumbs

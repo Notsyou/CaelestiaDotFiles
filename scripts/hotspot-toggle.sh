@@ -2,6 +2,17 @@
 # Toggles the NetworkManager "Hotspot" connection, creating it on first use.
 fail() { notify-send -u critical "Hotspot failed" "$1"; exit 1; }
 
+# "password <new>": change the password, restarting the hotspot if it is on
+if [ "$1" = password ]; then
+    [ "${#2}" -ge 8 ] && [ "${#2}" -le 63 ] || fail "The password must be 8 to 63 characters"
+    out=$(nmcli connection modify Hotspot wifi-sec.psk "$2" 2>&1) || fail "$out"
+    if nmcli -t -f NAME connection show --active | grep -qx Hotspot; then
+        out=$(nmcli connection up Hotspot 2>&1) || fail "$out"
+    fi
+    notify-send "Hotspot password changed" "Reconnect your devices with the new password"
+    exit
+fi
+
 dev=$(nmcli -t -f DEVICE,TYPE device | awk -F: '$2 == "wifi" { print $1; exit }')
 [ -n "$dev" ] || fail "No Wi-Fi device found"
 

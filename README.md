@@ -106,7 +106,7 @@ Type `>hotspot` in the Caelestia launcher to turn a Wi-Fi hotspot on or off. A n
 
 `install.sh` sets this up. To install only this part, run `./scripts/add-hotspot-action.sh`. Custom `launcher.actions` replace the shell's built-in list, so the script seeds it from `caelestia/default-actions.json` first.
 
-There is also a hotspot icon in the sidebar's status pill: click it to turn the hotspot on or off. It comes from `patches/shell-hotspot-*.patch`; apply it with `./apply-video-patches.sh` (which applies every patch in `patches/`), re-run that after shell updates, and restart the shell.
+There is also a hotspot icon in the sidebar's status pill. Click it to turn the hotspot on or off, or hover it for a popup with an on/off switch and a field to change the password. It comes from `patches/shell-hotspot-*.patch` and `shell/Hotspot.qml`; install them with `./apply-video-patches.sh`, re-run that after shell updates, and restart the shell.
 
 If you use UFW, allow the hotspot once (change the interface names to match yours):
 ```bash

@@ -1,0 +1,14 @@
+--- /etc/xdg/quickshell/caelestia/modules/bar/popouts/Content.qml
++++ /etc/xdg/quickshell/caelestia/modules/bar/popouts/Content.qml
+@@ -103,6 +103,11 @@
+         }
+ 
+         Popout {
++            name: "hotspot"
++            sourceComponent: Hotspot {}
++        }
++
++        Popout {
+             name: "battery"
+             sourceComponent: Battery {}
+         }

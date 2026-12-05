@@ -1,0 +1,20 @@
+--- /etc/xdg/quickshell/caelestia/modules/bar/popouts/Wrapper.qml
++++ /etc/xdg/quickshell/caelestia/modules/bar/popouts/Wrapper.qml
+@@ -79,7 +79,7 @@
+ 
+     Keys.onPressed: event => {
+         // Don't intercept keys when password popout is active - let it handle them
+-        if (currentName === "wirelesspassword") {
++        if (currentName === "wirelesspassword" || currentName === "hotspot") {
+             event.accepted = false;
+         }
+     }
+@@ -97,7 +97,7 @@
+     }
+ 
+     Binding {
+-        when: root.isDetached || (root.hasCurrent && root.currentName === "wirelesspassword")
++        when: root.isDetached || (root.hasCurrent && (root.currentName === "wirelesspassword" || root.currentName === "hotspot"))
+ 
+         target: QsWindow.window
+         property: "WlrLayershell.keyboardFocus"
