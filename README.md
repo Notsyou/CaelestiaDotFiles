@@ -108,6 +108,19 @@ Type `>hotspot` in the Caelestia launcher to turn a Wi-Fi hotspot on or off. A n
 
 There is also a hotspot icon in the sidebar's status pill. Click it to turn the hotspot on or off, or hover it for a popup with an on/off switch and a field to change the password. It comes from `patches/shell-hotspot-*.patch` and `shell/Hotspot.qml`; install them with `./apply-video-patches.sh`, re-run that after shell updates, and restart the shell.
 
+### Re-applying automatically
+
+Shell updates overwrite the patched files. Install the pacman hook once and the hotspot icon and popup are put back after every `caelestia-shell` install or upgrade:
+```bash
+./scripts/install-hotspot-hook.sh
+```
+- `install.sh` already runs this.
+- Restart the shell after an update: `caelestia shell -k; caelestia shell -d`.
+- If an update changed the patched code, pacman prints `Hotspot patches NOT applied` and the shell stays unpatched until the patches are ported.
+- The hook uses copies in `/usr/local/lib/caelestia-hotspot`, so re-run the installer after changing a patch.
+- It covers only the hotspot patches. Re-run `./apply-video-patches.sh` after `caelestia-cli` updates.
+- To remove it: `sudo rm -r /etc/pacman.d/hooks/caelestia-hotspot.hook /usr/local/lib/caelestia-hotspot`
+
 If you use UFW, allow the hotspot once (change the interface names to match yours):
 ```bash
 sudo ufw route allow in on wlan0 out on enp3s0

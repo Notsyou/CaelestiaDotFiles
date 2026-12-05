@@ -34,6 +34,7 @@ PY
 # ── Hotspot Launcher Action ───────────────────────────────────────────────────
 
 ./scripts/add-hotspot-action.sh
+./scripts/install-hotspot-hook.sh
 
 # Install Thunar and essential plugins
 echo "Installing Thunar file manager..."

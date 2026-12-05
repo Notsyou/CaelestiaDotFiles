@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = caelestia-shell
+Target = caelestia-shell-git
+
+[Action]
+Description = Re-applying the Caelestia hotspot patches...
+When = PostTransaction
+Exec = /usr/local/lib/caelestia-hotspot/apply.sh
