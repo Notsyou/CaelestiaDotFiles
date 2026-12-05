@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies the MP4 wallpaper patch to caelestia-cli (first-frame colours). Re-run after package updates.
+# Applies every patch in patches/ (video wallpaper colours, sidebar hotspot icon). Re-run after package updates.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")/patches"
 PYSITE=$(python3 -c "import site; print(site.getsitepackages()[0])")
