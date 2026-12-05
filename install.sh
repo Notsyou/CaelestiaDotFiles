@@ -31,6 +31,10 @@ bg.update(enabled=True, wallpaperEnabled=True, wallpaperTransition="DirectionalW
 json.dump(cfg, open(p, "w"), indent=4)
 PY
 
+# ── Hotspot Launcher Action ───────────────────────────────────────────────────
+
+./scripts/add-hotspot-action.sh
+
 # Install Thunar and essential plugins
 echo "Installing Thunar file manager..."
 sudo pacman -S --needed thunar thunar-archive-plugin thunar-volman gvfs

@@ -100,6 +100,21 @@ sudo cp caelestia-templates/thunar.css /usr/lib/python3.14/site-packages/caelest
 
 ---
 
+## Hotspot
+
+Type `>hotspot` in the Caelestia launcher to turn a Wi-Fi hotspot on or off. A notification shows the result, including the password when it turns on. Get internet over Ethernet: the Wi-Fi card is used for the hotspot.
+
+`install.sh` sets this up. To install only this part, run `./scripts/add-hotspot-action.sh`. Custom `launcher.actions` replace the shell's built-in list, so the script seeds it from `caelestia/default-actions.json` first.
+
+If you use UFW, allow the hotspot once (change the interface names to match yours):
+```bash
+sudo ufw route allow in on wlan0 out on enp3s0
+sudo ufw allow in on wlan0 to any port 53
+sudo ufw allow in on wlan0 to any port 67 proto udp
+```
+
+---
+
 ## Video Wallpapers
 
 ```bash
